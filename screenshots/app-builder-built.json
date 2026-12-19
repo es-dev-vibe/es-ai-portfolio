@@ -1,0 +1,43 @@
+{
+  "url": "http://127.0.0.1:8081/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Евгения Свирина — портфолио AI-разработчика",
+      "hasCanvas": false,
+      "bodyTextLen": 2374,
+      "bodyTextHash": "81d5a64295ef8245336659da1ca33467e4426270648c3313a46ba647b676c280",
+      "bodyTextPrefix": "~/evgeniya.ai Проекты Стек Подход Контакты Open to work Обсудить",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Евгения Свирина — портфолио AI-разработчика",
+      "hasCanvas": false,
+      "bodyTextLen": 2325,
+      "bodyTextHash": "9aadc7b2fb536fe938c8cccaa94475255726b21a15ed505f137018946e9013d9",
+      "bodyTextPrefix": "~/evgeniya.ai Обсудить AI Engineer & Vibe Coder Превращаю идеи в",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-built.json",
+  "divergesFromBaseline": true,
+  "baselineReasons": [
+    "desktop: title changed (\"dev.ai — портфолио AI-разработчика\" -> \"Евгения Свирина — портфолио AI-разработчика\")",
+    "desktop: body text replaced (similar length, page start changed)",
+    "mobile: title changed (\"dev.ai — портфолио AI-разработчика\" -> \"Евгения Свирина — портфолио AI-разработчика\")",
+    "mobile: body text replaced (similar length, page start changed)"
+  ]
+}

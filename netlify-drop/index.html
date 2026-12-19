@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Евгения Свирина — портфолио AI-разработчика</title>
+    <meta
+      name="description"
+      content="Разрабатываю сайты, веб-приложения и AI-прототипы с помощью современных AI-инструментов."
+    />
+    <meta name="theme-color" content="#09090B" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              bg: "#09090B",
+              surface: "#111114",
+              fg: "#F4F4F5",
+              muted: "#A1A1AA",
+              faint: "#71717A",
+              line: "#27272A",
+              emerald: "#10B981",
+              violet: "#8B5CF6",
+              ink: "#04130C",
+            },
+            fontFamily: {
+              sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+              mono: ["JetBrains Mono", "ui-monospace", "monospace"],
+            },
+            boxShadow: {
+              glow: "0 0 0 1px rgba(16,185,129,.42), 0 22px 50px -24px rgba(139,92,246,.7)",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      html { scroll-behavior: smooth; }
+      body { background: #09090b; color: #f4f4f5; }
+      ::selection { background: rgba(16, 185, 129, 0.35); }
+      .stage { position: relative; isolation: isolate; }
+      .stage::before {
+        content: "";
+        pointer-events: none;
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(to right, rgba(39, 39, 42, 0.8) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(39, 39, 42, 0.8) 1px, transparent 1px);
+        background-size: 72px 72px;
+        mask-image: radial-gradient(ellipse 90% 55% at 50% -10%, #000 15%, transparent 72%);
+        opacity: 0.55;
+      }
+      .text-gradient {
+        background-image: linear-gradient(105deg, #f4f4f5 0%, #10b981 46%, #8b5cf6 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .panel {
+        background: rgba(17, 17, 20, 0.92);
+        border: 1px solid #27272a;
+        border-radius: 1.25rem;
+      }
+      .panel-hover { transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
+      .panel-hover:hover {
+        border-color: rgba(16, 185, 129, 0.55);
+        box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.42), 0 22px 50px -24px rgba(139, 92, 246, 0.7);
+        transform: translateY(-2px);
+      }
+      .btn-accent {
+        background-image: linear-gradient(115deg, #10b981, #8b5cf6);
+        color: #04130c;
+        font-weight: 600;
+        border-radius: 999px;
+      }
+      .btn-accent:hover { filter: brightness(1.08); }
+      .btn-accent:active, .btn-ghost:active { scale: 0.96; }
+      .btn-ghost {
+        border-radius: 999px;
+        border: 1px solid #27272a;
+        background: rgba(17, 17, 20, 0.7);
+      }
+      .btn-ghost:hover { border-color: rgba(16, 185, 129, 0.55); }
+      .pulse-dot {
+        animation: pulse-dot 1.8s ease-out infinite;
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65);
+      }
+      @keyframes pulse-dot {
+        100% { box-shadow: 0 0 0 8px transparent; }
+      }
+      .caret {
+        display: inline-block;
+        width: 0.55ch;
+        height: 1em;
+        margin-left: 2px;
+        transform: translateY(2px);
+        background: #10b981;
+        animation: blink 1.05s steps(1) infinite;
+      }
+      @keyframes blink { 50% { opacity: 0; } }
+      .field {
+        width: 100%;
+        border-radius: 0.9rem;
+        border: 1px solid #27272a;
+        background: #09090b;
+        color: #f4f4f5;
+        padding: 0.8rem 0.95rem;
+        outline: none;
+      }
+      .field:focus {
+        border-color: #10b981;
+        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+      }
+      .viz { position: relative; overflow: hidden; min-height: 9.5rem; border-radius: 0.95rem; border: 1px solid #27272a; }
+      .viz-agent {
+        background:
+          radial-gradient(120% 90% at 0% 100%, rgba(16, 185, 129, 0.32), transparent 58%),
+          radial-gradient(90% 80% at 100% 0%, rgba(139, 92, 246, 0.38), transparent 52%),
+          #0c0c0f;
+      }
+      .viz-rag {
+        background:
+          radial-gradient(80% 80% at 80% 20%, rgba(139, 92, 246, 0.34), transparent 55%),
+          radial-gradient(70% 80% at 10% 90%, rgba(16, 185, 129, 0.22), transparent 50%),
+          #0c0c0f;
+      }
+      .viz-land {
+        background: linear-gradient(160deg, rgba(16, 185, 129, 0.18), #0c0c0f 42%, rgba(139, 92, 246, 0.28));
+      }
+      .viz-ops {
+        background:
+          radial-gradient(80% 70% at 0% 0%, rgba(56, 189, 248, 0.28), transparent 55%),
+          radial-gradient(70% 80% at 100% 100%, rgba(139, 92, 246, 0.32), transparent 50%),
+          linear-gradient(145deg, #0b1220, #132033 55%, #0e1a2b);
+      }
+      .nav-link[data-active="true"] { color: #f4f4f5; }
+      .nav-link[data-active="true"]::after {
+        content: "";
+        position: absolute;
+        left: 0; right: 0; bottom: -0.35rem;
+        height: 2px; border-radius: 999px;
+        background: linear-gradient(90deg, #10b981, #8b5cf6);
+      }
+      #modal[hidden], #menu[hidden], #sent[hidden], #draft[hidden] { display: none; }
+      button, [role="button"] { cursor: pointer; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .pulse-dot, .caret { animation: none; }
+        .panel-hover:hover { transform: none; }
+      }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+  <body class="font-sans antialiased">
+    <div class="stage min-h-screen">
+      <header class="fixed inset-x-0 top-0 z-40 border-b border-line/80 bg-bg/75 backdrop-blur-xl">
+        <div class="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4 sm:px-6">
+          <a href="#top" class="text-sm font-medium tracking-tight sm:text-base">Евгения Свирина</a>
+          <nav id="nav" class="mx-auto hidden items-center gap-4 lg:flex xl:gap-6" aria-label="Разделы">
+            <a class="nav-link relative text-sm text-muted hover:text-fg" href="#approach">Что делаю</a>
+            <a class="nav-link relative text-sm text-muted hover:text-fg" href="#audience">Для кого</a>
+            <a class="nav-link relative text-sm text-muted hover:text-fg" href="#projects">Проекты</a>
+            <a class="nav-link relative text-sm text-muted hover:text-fg" href="#stack">Стек</a>
+            <a class="nav-link relative text-sm text-muted hover:text-fg" href="#contact">Контакты</a>
+          </nav>
+          <div class="ml-auto flex items-center gap-2 sm:gap-3">
+            <span class="hidden items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 font-mono text-xs text-muted xl:inline-flex">
+              <span class="pulse-dot size-1.5 rounded-full bg-emerald"></span>
+              Open to work
+            </span>
+            <a href="#contact" class="btn-accent inline-flex h-11 items-center px-4 text-sm">Обсудить<span class="hidden sm:inline"> проект</span></a>
+            <button id="menu-btn" type="button" class="btn-ghost inline-flex size-11 items-center justify-center lg:hidden" aria-expanded="false" aria-label="Открыть меню">
+              <svg id="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+              <svg id="icon-close" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="menu" hidden class="border-t border-line bg-bg/95 px-4 py-4 lg:hidden">
+          <div class="mb-3 inline-flex items-center gap-2 rounded-full border border-line px-3 py-1.5 font-mono text-xs text-muted">
+            <span class="pulse-dot size-1.5 rounded-full bg-emerald"></span>
+            Open to work
+          </div>
+          <a class="flex h-12 items-center border-b border-line" href="#approach">Что делаю</a>
+          <a class="flex h-12 items-center border-b border-line" href="#audience">Для кого</a>
+          <a class="flex h-12 items-center border-b border-line" href="#projects">Проекты</a>
+          <a class="flex h-12 items-center border-b border-line" href="#stack">Стек</a>
+          <a class="flex h-12 items-center" href="#contact">Контакты</a>
+        </div>
+      </header>
+
+      <main id="top" class="relative z-10 mx-auto max-w-6xl px-4 pb-4 pt-16 sm:px-6">
+        <section class="pt-3 pb-2">
+          <p class="inline-flex rounded-full border border-line bg-surface px-3 py-1 font-mono text-xs text-emerald">AI-assisted Developer | Vibe Coder</p>
+          <h1 class="mt-4 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl lg:leading-[1.05]">
+            Создаю веб-приложения и AI-инструменты <span class="text-gradient">для реальных задач бизнеса</span>
+          </h1>
+          <p class="mt-4 max-w-xl text-base text-muted sm:text-lg">
+            Разрабатываю сайты, веб-приложения и AI-прототипы с помощью современных AI-инструментов. От идеи и постановки задачи до работающего и опубликованного продукта.
+          </p>
+          <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+            <a href="#projects" class="btn-accent inline-flex h-12 items-center justify-center px-5 text-sm">Смотреть проекты</a>
+          </div>
+        </section>
+
+        <section id="approach" class="scroll-mt-24 py-8">
+          <p class="font-mono text-xs tracking-widest text-emerald">01 / что делаю</p>
+          <h2 class="mt-3 max-w-xl text-3xl font-semibold tracking-tight sm:text-4xl">Что я делаю</h2>
+          <div class="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            <article class="panel panel-hover p-5"><p class="font-mono text-xs text-violet">01</p><h3 class="mt-3 text-lg font-semibold">От идеи к приложению</h3><p class="mt-2 text-sm leading-relaxed text-muted">Превращаю формулировку задачи в веб-приложение, которое можно открыть и проверить.</p></article>
+            <article class="panel panel-hover p-5"><p class="font-mono text-xs text-violet">02</p><h3 class="mt-3 text-lg font-semibold">Интерфейсы и сайты</h3><p class="mt-2 text-sm leading-relaxed text-muted">Собираю интерфейсы и адаптивные сайты: структура, текст и нормальный вид на телефоне.</p></article>
+            <article class="panel panel-hover p-5"><p class="font-mono text-xs text-violet">03</p><h3 class="mt-3 text-lg font-semibold">Прототипы продуктов</h3><p class="mt-2 text-sm leading-relaxed text-muted">Делаю первые версии цифровых продуктов, чтобы показать сценарий, а не только описание.</p></article>
+            <article class="panel panel-hover p-5"><p class="font-mono text-xs text-violet">04</p><h3 class="mt-3 text-lg font-semibold">AI-инструменты</h3><p class="mt-2 text-sm leading-relaxed text-muted">Ускоряю разработку современными AI-инструментами: от постановки задачи до черновика и правок.</p></article>
+            <article class="panel panel-hover p-5"><p class="font-mono text-xs text-violet">05</p><h3 class="mt-3 text-lg font-semibold">Логика и сценарии</h3><p class="mt-2 text-sm leading-relaxed text-muted">Продумываю шаги пользователя и собираю под них логику приложения.</p></article>
+            <article class="panel panel-hover p-5"><p class="font-mono text-xs text-violet">06</p><h3 class="mt-3 text-lg font-semibold">Проверка и правки</h3><p class="mt-2 text-sm leading-relaxed text-muted">Тестирую собранное и улучшаю то, что мешает пользоваться: тексты, шаги, ошибки.</p></article>
+          </div>
+        </section>
+
+        <section id="audience" class="scroll-mt-24 py-8">
+          <p class="font-mono text-xs tracking-widest text-emerald">02 / для кого</p>
+          <h2 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Кому я помогаю</h2>
+          <div class="mt-5 grid gap-4 md:grid-cols-2">
+            <article class="panel panel-hover p-5">
+              <h3 class="text-lg font-semibold">Для бизнеса</h3>
+              <ul class="mt-4 space-y-2">
+                <li class="border-l-2 border-emerald/50 pl-3 text-sm text-muted">Сайты и лендинги</li>
+                <li class="border-l-2 border-emerald/50 pl-3 text-sm text-muted">Небольшие веб-приложения</li>
+                <li class="border-l-2 border-emerald/50 pl-3 text-sm text-muted">CRM и панели управления</li>
+                <li class="border-l-2 border-emerald/50 pl-3 text-sm text-muted">AI-прототипы и автоматизация простых процессов</li>
+              </ul>
+            </article>
+            <article class="panel panel-hover p-5">
+              <h3 class="text-lg font-semibold">Для работодателей</h3>
+              <ul class="mt-4 space-y-2">
+                <li class="border-l-2 border-emerald/50 pl-3 text-sm text-muted">Разработка интерфейсов</li>
+                <li class="border-l-2 border-emerald/50 pl-3 text-sm text-muted">Создание MVP</li>
+                <li class="border-l-2 border-emerald/50 pl-3 text-sm text-muted">Работа с AI-инструментами</li>
+                <li class="border-l-2 border-emerald/50 pl-3 text-sm text-muted">Тестирование и улучшение веб-продуктов</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section id="projects" class="scroll-mt-24 py-8">
+          <p class="font-mono text-xs tracking-widest text-emerald">03 / проекты</p>
+          <h2 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Проекты</h2>
+          <div id="grid" class="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-6"></div>
+        </section>
+
+        <section id="stack" class="scroll-mt-24 py-8">
+          <p class="font-mono text-xs tracking-widest text-emerald">04 / стек</p>
+          <h2 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Инструменты</h2>
+          <div class="mt-5 grid gap-6 sm:grid-cols-2">
+            <div>
+              <h3 class="font-mono text-xs tracking-widest text-violet">AI & Development Tools</h3>
+              <ul class="mt-3 flex flex-wrap gap-2">
+                <li class="rounded-xl border border-line bg-surface px-3 py-2 font-mono text-sm">Grok Build</li>
+                <li class="rounded-xl border border-line bg-surface px-3 py-2 font-mono text-sm">Cursor</li>
+                <li class="rounded-xl border border-line bg-surface px-3 py-2 font-mono text-sm">GitHub Copilot</li>
+                <li class="rounded-xl border border-line bg-surface px-3 py-2 font-mono text-sm">OpenAI Codex</li>
+                <li class="rounded-xl border border-line bg-surface px-3 py-2 font-mono text-sm">Lovable</li>
+                <li class="rounded-xl border border-line bg-surface px-3 py-2 font-mono text-sm">ChatGPT</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="font-mono text-xs tracking-widest text-violet">AI Integration & Automation</h3>
+              <ul class="mt-3 flex flex-wrap gap-2">
+                <li class="rounded-xl border border-line bg-surface px-3 py-2 font-mono text-sm">Grok API</li>
+                <li class="rounded-xl border border-line bg-surface px-3 py-2 font-mono text-sm">LangChain</li>
+                <li class="rounded-xl border border-line bg-surface px-3 py-2 font-mono text-sm">n8n</li>
+                <li class="rounded-xl border border-line bg-surface px-3 py-2 font-mono text-sm">REST API integration</li>
+                <li class="rounded-xl border border-line bg-surface px-3 py-2 font-mono text-sm">AI workflows</li>
+                <li class="rounded-xl border border-line bg-surface px-3 py-2 font-mono text-sm">RAG</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="font-mono text-xs tracking-widest text-violet">Frontend</h3>
+              <ul class="mt-3 flex flex-wrap gap-2">
+                <li class="rounded-xl border border-line bg-surface px-3 py-2 font-mono text-sm">React</li>
+                <li class="rounded-xl border border-line bg-surface px-3 py-2 font-mono text-sm">Next.js</li>
+                <li class="rounded-xl border border-line bg-surface px-3 py-2 font-mono text-sm">Tailwind CSS</li>
+                <li class="rounded-xl border border-line bg-surface px-3 py-2 font-mono text-sm">HTML5</li>
+                <li class="rounded-xl border border-line bg-surface px-3 py-2 font-mono text-sm">CSS3</li>
+                <li class="rounded-xl border border-line bg-surface px-3 py-2 font-mono text-sm">Vite</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="font-mono text-xs tracking-widest text-violet">Backend & Data</h3>
+              <ul class="mt-3 flex flex-wrap gap-2">
+                <li class="rounded-xl border border-line bg-surface px-3 py-2 font-mono text-sm">Supabase</li>
+                <li class="rounded-xl border border-line bg-surface px-3 py-2 font-mono text-sm">Node.js</li>
+                <li class="rounded-xl border border-line bg-surface px-3 py-2 font-mono text-sm">Express.js</li>
+                <li class="rounded-xl border border-line bg-surface px-3 py-2 font-mono text-sm">PostgreSQL</li>
+                <li class="rounded-xl border border-line bg-surface px-3 py-2 font-mono text-sm">REST API</li>
+                <li class="rounded-xl border border-line bg-surface px-3 py-2 font-mono text-sm">JSON</li>
+                <li class="rounded-xl border border-line bg-surface px-3 py-2 font-mono text-sm">pdf.js</li>
+                <li class="rounded-xl border border-line bg-surface px-3 py-2 font-mono text-sm">mammoth</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="font-mono text-xs tracking-widest text-violet">Programming Languages</h3>
+              <ul class="mt-3 flex flex-wrap gap-2">
+                <li class="rounded-xl border border-line bg-surface px-3 py-2 font-mono text-sm">JavaScript</li>
+                <li class="rounded-xl border border-line bg-surface px-3 py-2 font-mono text-sm">Python</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="font-mono text-xs tracking-widest text-violet">Development Workflow</h3>
+              <ul class="mt-3 flex flex-wrap gap-2">
+                <li class="rounded-xl border border-line bg-surface px-3 py-2 font-mono text-sm">AI-assisted coding</li>
+                <li class="rounded-xl border border-line bg-surface px-3 py-2 font-mono text-sm">Prompt engineering</li>
+                <li class="rounded-xl border border-line bg-surface px-3 py-2 font-mono text-sm">Debugging & troubleshooting</li>
+                <li class="rounded-xl border border-line bg-surface px-3 py-2 font-mono text-sm">UI/UX improvements</li>
+                <li class="rounded-xl border border-line bg-surface px-3 py-2 font-mono text-sm">Responsive design</li>
+                <li class="rounded-xl border border-line bg-surface px-3 py-2 font-mono text-sm">Testing & deployment</li>
+                <li class="rounded-xl border border-line bg-surface px-3 py-2 font-mono text-sm">Version control (Git/GitHub)</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" class="scroll-mt-24 pt-8 pb-2">
+          <div class="panel p-6 sm:p-10">
+            <p class="font-mono text-xs tracking-widest text-emerald">05 / контакт</p>
+            <h2 class="mt-3 max-w-xl text-3xl font-semibold tracking-tight sm:text-4xl">Есть идея? Давай соберём её вместе</h2>
+            <p class="mt-3 max-w-xl text-muted">Напишите, что болит и к какому сроку нужен первый URL. Отвечу с планом, а не с презентацией на 40 слайдов.</p>
+            <div class="mt-6">
+              <form id="form" class="grid gap-4" novalidate>
+                <label class="grid gap-1.5 text-sm text-muted">Имя
+                  <input class="field" name="name" autocomplete="name" placeholder="Аня" />
+                </label>
+                <label class="grid gap-1.5 text-sm text-muted">Telegram или Email
+                  <input class="field" name="contact" autocomplete="email" placeholder="@anya или anya@company.com" />
+                </label>
+                <label class="grid gap-1.5 text-sm text-muted">Описание задачи
+                  <textarea class="field min-h-32 resize-y" name="brief" placeholder="Нужен сайт, небольшое приложение или AI-прототип. Коротко: что сделать и зачем."></textarea>
+                </label>
+                <p id="error" class="hidden text-sm text-violet" role="alert"></p>
+                <div class="flex justify-center">
+                  <button type="submit" class="btn-accent h-12 w-full px-5 text-sm sm:w-[calc(50%-0.375rem)]">Отправить</button>
+                </div>
+              </form>
+              <div id="sent" hidden class="rounded-2xl border border-emerald/40 bg-bg p-5" role="status">
+                <p class="font-mono text-xs text-emerald">заявка собрана</p>
+                <h3 class="mt-2 text-xl font-semibold">Принято. Отвечу лично.</h3>
+                <p id="sent-note" class="mt-2 text-sm leading-relaxed text-muted"></p>
+                <pre id="draft" hidden class="mt-3 overflow-x-auto rounded-xl border border-line bg-surface p-3 font-mono text-xs whitespace-pre-wrap"></pre>
+                <div class="mt-4 flex flex-col gap-2 sm:flex-row">
+                  <a href="https://t.me/evgeniya_swi" target="_blank" rel="noreferrer" class="btn-accent inline-flex h-11 items-center justify-center px-4 text-sm">Открыть @evgeniya_swi</a>
+                  <button id="again" type="button" class="btn-ghost h-11 px-4 text-sm">Написать ещё</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="relative z-10 border-t border-line">
+        <div class="mx-auto max-w-6xl px-4 py-5 text-center font-mono text-xs text-faint sm:px-6">
+          Евгения Свирина · AI-assisted Developer | Vibe Coder · 2026
+        </div>
+      </footer>
+    </div>
+
+    <div id="modal" hidden class="fixed inset-0 z-50">
+      <div id="modal-bg" class="absolute inset-0 bg-bg/75 backdrop-blur-sm"></div>
+      <div role="dialog" aria-modal="true" aria-labelledby="modal-title" class="panel absolute top-1/2 left-1/2 max-h-[86vh] w-11/12 max-w-2xl -translate-x-1/2 -translate-y-1/2 overflow-y-auto p-5 shadow-glow sm:p-7">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <p id="modal-kicker" class="font-mono text-xs text-emerald">опубликованный прототип</p>
+            <h2 id="modal-title" class="mt-1 text-2xl font-semibold"></h2>
+          </div>
+          <button id="modal-x" type="button" class="btn-ghost inline-flex size-11 items-center justify-center" aria-label="Закрыть">×</button>
+        </div>
+        <div id="modal-tags" class="mt-4 flex flex-wrap gap-2"></div>
+        <div class="mt-6 space-y-5">
+          <div>
+            <h3 class="font-mono text-xs text-violet">Задача</h3>
+            <p id="modal-task" class="mt-2 text-sm leading-relaxed"></p>
+          </div>
+          <div>
+            <h3 class="font-mono text-xs text-violet">Решение</h3>
+            <ul id="modal-solution" class="mt-2 space-y-2 text-sm"></ul>
+          </div>
+          <div class="rounded-2xl border border-line bg-bg p-4">
+            <h3 class="font-mono text-xs text-emerald">Результат</h3>
+            <p id="modal-result" class="mt-2 text-sm leading-relaxed"></p>
+          </div>
+        </div>
+        <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+          <a id="modal-action" href="https://t.me/evgeniya_swi" target="_blank" rel="noreferrer" class="btn-accent inline-flex h-11 items-center justify-center px-4 text-sm">Написать в Telegram · @evgeniya_swi</a>
+          <button id="modal-close" type="button" class="btn-ghost h-11 px-4 text-sm">Закрыть</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const TG = "https://t.me/evgeniya_swi";
+      const projects = [
+        { title: "Lumen Desk", span: "md:col-span-2 lg:col-span-4", status: "live", summary: "Опубликованный прототип поддержки: очередь тикетов, черновик ответа и решение оператора — отправить или поправить.", tags: ["Grok Build", "Grok API", "Next.js", "Supabase"], demo: "https://lumen-desk.grok.me/", task: "Показать сценарий первой линии: человек пишет в поддержку, ассистент готовит ответ, оператор решает, отправлять ли его.", solution: ["Агент на Grok API.", "Поиск по базе знаний в Supabase — только найденные фрагменты, без выдуманных фактов.", "Проверка статуса заказа.", "Генерация черновика ответа, который оператор подтверждает."], result: "Прототип опубликован и открывается по ссылке. Это демонстрация сценария: без заказчика, внедрения и коммерческих метрик.", preview: '<div class="viz viz-agent grid min-h-44 grid-cols-1 gap-2 p-3 sm:min-h-48 sm:grid-cols-[7.5rem_1fr]"><div class="hidden flex-col gap-1.5 rounded-lg border border-line/80 bg-bg/55 p-2 sm:flex"><p class="font-mono text-xs text-emerald">Lumen Desk</p><div class="rounded-md border border-emerald/40 bg-emerald/10 px-2 py-1.5"><p class="truncate text-xs font-medium">Оплата картой</p><p class="font-mono text-xs text-emerald">AI готов</p></div><div class="rounded-md border border-line/80 px-2 py-1.5 text-xs text-muted">Доступ к API</div><p class="mt-auto font-mono text-xs text-faint">открытый прототип</p></div><div class="flex min-w-0 flex-col gap-1.5"><div class="flex items-start justify-between gap-2"><div class="min-w-0"><p class="truncate text-xs font-semibold">Не прошла оплата картой</p><p class="truncate font-mono text-xs text-muted">Анна Соколова · Northwind</p></div><span class="shrink-0 rounded-full border border-emerald/40 px-2 py-0.5 font-mono text-xs text-emerald">Grok</span></div><p class="rounded-lg rounded-bl-sm border border-line bg-bg/60 px-2 py-1.5 text-xs leading-snug text-muted">Банк отклонил оплату Pro. Как не списать дважды?</p><p class="rounded-lg rounded-br-sm border border-emerald/35 bg-emerald/10 px-2 py-1.5 text-xs leading-snug">Анна, здравствуйте. Повтора не будет — привяжите другую карту.</p><div class="mt-auto flex gap-1.5"><span class="rounded-md bg-emerald px-2 py-1 font-mono text-xs text-ink">Отправить</span><span class="rounded-md border border-line px-2 py-1 font-mono text-xs text-muted">Править</span></div></div></div>' },
+        { title: "Архив — AI Document Assistant", span: "lg:col-span-2", status: "live", summary: "Интеллектуальный помощник для поиска и анализа информации в документах. Загружайте файлы, задавайте вопросы на естественном языке и получайте ответы с указанием источников.", tags: ["React", "Vite", "Tailwind CSS", "Grok API", "pdf.js", "mammoth"], demo: "https://winter-turbo-silver-yarrow.grok.me/", task: "Создать веб-приложение, помогающее быстро найти ответ на вопрос в своей документации.", solution: ["Загрузка PDF, DOCX и TXT: текст извлекается и режется на фрагменты.", "Поиск по содержимому — по отдельным документам или по всему корпусу.", "Ответ на вопрос и источники: файл, место и сходство.", "История запросов: можно открыть снова или удалить.", "Демо без ключа собирает ответ только из найденных фрагментов.", "Свой ключ Grok API: формулировку пишет Grok и не выходит за эти фрагменты."], result: "Опубликованный AI-assisted прототип. Можно загрузить файл, задать вопрос и увидеть цитату. Это демонстрация сценария, не внедрение.", preview: '<div class="viz viz-rag flex min-h-44 flex-col gap-1.5 p-3"><div class="flex items-center justify-between gap-2"><p class="font-mono text-xs text-emerald">Архив</p><span class="font-mono text-xs text-faint">3 док · 10 фрагм</span></div><div class="flex items-center justify-between gap-2 text-xs"><span class="text-muted">API-ключ Grok</span><span class="rounded border border-line px-1.5 py-0.5 font-mono text-xs text-faint">демо</span></div><div class="flex gap-1 font-mono text-xs"><span class="rounded-md border border-emerald/40 bg-emerald/10 px-2 py-0.5 text-emerald">Корпус</span><span class="rounded-md border border-line px-2 py-0.5 text-muted">Ответ</span><span class="rounded-md border border-line px-2 py-0.5 text-muted">Цитаты</span></div><div class="rounded-lg border border-dashed border-line px-2 py-1.5 text-xs text-muted">Загрузите PDF, DOCX или TXT</div><div class="flex gap-1"><div class="flex-1 rounded-lg border border-line bg-bg/60 px-2 py-1 text-xs text-muted">Какие сроки запуска?</div><span class="rounded-md bg-emerald px-2 py-1 font-mono text-xs text-ink">Найти</span></div><p class="rounded-lg border border-emerald/35 bg-emerald/10 px-2 py-1 text-xs leading-snug">Ответ из фрагментов · источник: договор.pdf</p></div>' },
+        { title: "Витрина — Showcase Landing Page", span: "lg:col-span-3", status: "live", summary: "Коммерческий лендинг для студии интерьерного дизайна FORMA. Разработка структуры, маркетинговых текстов, визуальной концепции, адаптивного интерфейса и формы заявки.", tags: ["Grok Build", "React", "Tailwind CSS"], demo: "https://forma-vitrina.grok.me/", task: "Собрать коммерческий лендинг для студии интерьерного дизайна: структура, тексты, визуал и форма заявки.", solution: ["Структура посадочной страницы под оффер студии FORMA.", "Маркетинговые тексты и визуальная концепция в спокойной эстетике.", "Адаптивный интерфейс и форма заявки.", "Опубликованный демо-лендинг."], result: "Опубликованный лендинг открывается по ссылке. Демонстрация структуры и визуала для студии интерьерного дизайна.", preview: '<div class="viz viz-land relative min-h-44 overflow-hidden rounded-lg bg-bg"><img src="vitrina-og.jpg" alt="FORMA Interiors" class="absolute inset-0 h-full w-full object-cover"/><div class="absolute inset-0 bg-gradient-to-t from-bg/80 via-bg/20 to-transparent"></div><div class="absolute bottom-2 left-2 right-2"><p class="font-mono text-xs text-emerald">FORMA</p><p class="truncate text-xs font-medium text-fg">Пространство, в котором хочется жить</p></div></div>' },
+        { title: "Контроль — Task Management System", eyebrow: "04 / бизнес-приложение", span: "lg:col-span-3", status: "live", summary: "Демонстрационная система управления рабочими задачами. Создание и редактирование поручений, назначение ответственных, контроль сроков, отслеживание статусов, аналитика выполнения и экспорт отчётов.", tags: ["Grok Build", "React", "Tailwind CSS", "Vite"], demo: "https://kontrol-nordik-servic.grok.me/", task: "Создать бизнес-приложение для управления рабочими поручениями: назначение ответственных, контроль сроков и отслеживание выполнения.", solution: ["Панель обзора с показателями и аналитикой по задачам.", "Реестр задач с поиском, фильтрами и управлением статусами.", "Контроль сроков и просроченных поручений.", "Отчёты, история изменений и экспорт данных."], result: "Опубликованное демо-приложение для управления задачами и контроля исполнения поручений.", preview: "<div class=\"viz viz-ops flex aspect-video w-full flex-col gap-1.5 p-2 text-white sm:gap-2 sm:p-3\"><div class=\"flex items-center justify-between gap-2\"><div class=\"min-w-0\"><p class=\"text-[11px] font-semibold tracking-[0.14em] sm:text-xs\">КОНТРОЛЬ</p><p class=\"truncate text-[9px] text-sky-200/80 sm:text-[10px]\">Управление задачами и контроль исполнения</p></div><span class=\"grid size-6 shrink-0 place-items-center rounded-md bg-sky-400/20 text-sky-300 ring-1 ring-sky-300/40\"><svg viewBox=\"0 0 16 16\" class=\"size-3.5\" aria-hidden=\"true\"><path d=\"M3 8.5 6.2 12 13 4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"></path></svg></span></div><div class=\"grid min-h-0 flex-1 grid-cols-12 gap-1.5\"><div class=\"col-span-5 grid grid-cols-2 gap-1\"><div class=\"rounded-lg bg-white/10 px-1.5 py-1 ring-1 ring-white/10\"><p class=\"text-sm font-semibold leading-none text-sky-200 sm:text-base\">24</p><p class=\"mt-0.5 truncate text-[8px] text-slate-300 sm:text-[10px]\">Всего задач</p></div><div class=\"rounded-lg bg-white/10 px-1.5 py-1 ring-1 ring-white/10\"><p class=\"text-sm font-semibold leading-none text-emerald-300 sm:text-base\">8</p><p class=\"mt-0.5 truncate text-[8px] text-slate-300 sm:text-[10px]\">Выполнено</p></div><div class=\"rounded-lg bg-white/10 px-1.5 py-1 ring-1 ring-white/10\"><p class=\"text-sm font-semibold leading-none text-cyan-200 sm:text-base\">12</p><p class=\"mt-0.5 truncate text-[8px] text-slate-300 sm:text-[10px]\">В работе</p></div><div class=\"rounded-lg bg-white/10 px-1.5 py-1 ring-1 ring-white/10\"><p class=\"text-sm font-semibold leading-none text-orange-300 sm:text-base\">4</p><p class=\"mt-0.5 truncate text-[8px] text-slate-300 sm:text-[10px]\">Просрочено</p></div></div><div class=\"col-span-3 flex flex-col items-center justify-center rounded-lg bg-white/10 px-1 ring-1 ring-white/10\"><p class=\"text-[8px] text-slate-300 sm:text-[10px]\">Статусы</p><svg viewBox=\"0 0 36 36\" class=\"size-10 sm:size-12\" aria-hidden=\"true\"><circle cx=\"18\" cy=\"18\" r=\"14\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"4\"></circle><circle cx=\"18\" cy=\"18\" r=\"14\" fill=\"none\" stroke=\"#34d399\" stroke-width=\"4\" stroke-dasharray=\"29.3 58.7\" stroke-dashoffset=\"0\" transform=\"rotate(-90 18 18)\"></circle><circle cx=\"18\" cy=\"18\" r=\"14\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"4\" stroke-dasharray=\"44 44\" stroke-dashoffset=\"-29.3\" transform=\"rotate(-90 18 18)\"></circle><circle cx=\"18\" cy=\"18\" r=\"14\" fill=\"none\" stroke=\"#fb923c\" stroke-width=\"4\" stroke-dasharray=\"14.7 73.3\" stroke-dashoffset=\"-73.3\" transform=\"rotate(-90 18 18)\"></circle></svg><p class=\"text-[8px] text-slate-400\">8 · 12 · 4</p></div><div class=\"col-span-4 flex flex-col rounded-lg bg-white/10 px-1.5 py-1 ring-1 ring-white/10\"><p class=\"text-[8px] text-slate-300 sm:text-[10px]\">Динамика выполнения</p><div class=\"mt-1 flex flex-1 items-end gap-1\"><span class=\"h-[30%] w-full rounded-sm bg-sky-900\"></span><span class=\"h-[45%] w-full rounded-sm bg-sky-700\"></span><span class=\"h-[38%] w-full rounded-sm bg-cyan-600\"></span><span class=\"h-[62%] w-full rounded-sm bg-sky-400\"></span><span class=\"h-[55%] w-full rounded-sm bg-violet-400\"></span><span class=\"h-[80%] w-full rounded-sm bg-emerald-400\"></span></div></div></div><div class=\"grid grid-cols-12 gap-1.5\"><div class=\"col-span-4 flex flex-col justify-center gap-0.5 rounded-lg bg-white/10 px-1.5 py-1 ring-1 ring-white/10\"><p class=\"text-[8px] text-slate-300 sm:text-[10px]\">Сроки</p><div class=\"flex items-center gap-1 text-[8px] sm:text-[10px]\"><span class=\"size-1.5 rounded-full bg-orange-400\"></span><span class=\"w-3 font-semibold\">4</span><span class=\"truncate text-slate-300\">просрочено</span></div><div class=\"flex items-center gap-1 text-[8px] sm:text-[10px]\"><span class=\"size-1.5 rounded-full bg-amber-300\"></span><span class=\"w-3 font-semibold\">2</span><span class=\"truncate text-slate-300\">сегодня</span></div><div class=\"flex items-center gap-1 text-[8px] sm:text-[10px]\"><span class=\"size-1.5 rounded-full bg-cyan-300\"></span><span class=\"w-3 font-semibold\">5</span><span class=\"truncate text-slate-300\">ближайшие</span></div></div><div class=\"col-span-5 rounded-lg bg-white/10 px-1.5 py-1 ring-1 ring-white/10\"><div class=\"grid grid-cols-[1fr_auto_auto] gap-x-1 text-[8px] text-slate-400 sm:text-[9px]\"><span>Задача</span><span>Срок</span><span>Статус</span></div><div class=\"mt-0.5 grid grid-cols-[1fr_auto_auto] items-center gap-x-1 text-[8px] sm:text-[10px]\"><span class=\"truncate\">Сверка актов</span><span class=\"text-slate-400\">19 дек</span><span class=\"text-orange-300\">срок</span></div><div class=\"mt-0.5 grid grid-cols-[1fr_auto_auto] items-center gap-x-1 text-[8px] sm:text-[10px]\"><span class=\"truncate\">Поставка</span><span class=\"text-slate-400\">сегодня</span><span class=\"text-sky-300\">в работе</span></div></div><div class=\"col-span-3 flex flex-col justify-center gap-0.5 rounded-lg bg-white/10 px-1.5 py-1 ring-1 ring-white/10\"><p class=\"text-[8px] text-slate-300 sm:text-[10px]\">Приоритет</p><div class=\"flex items-center gap-1 text-[8px] sm:text-[10px]\"><span class=\"size-1.5 rounded-full bg-orange-400\"></span><span class=\"font-semibold\">5</span><span class=\"truncate text-slate-300\">высокий</span></div><div class=\"flex items-center gap-1 text-[8px] sm:text-[10px]\"><span class=\"size-1.5 rounded-full bg-violet-400\"></span><span class=\"font-semibold\">11</span><span class=\"truncate text-slate-300\">средний</span></div><div class=\"flex items-center gap-1 text-[8px] sm:text-[10px]\"><span class=\"size-1.5 rounded-full bg-emerald-400\"></span><span class=\"font-semibold\">8</span><span class=\"truncate text-slate-300\">низкий</span></div></div></div></div>"der border-[#e2e8f0] bg-white p-1\"><div class=\"grid size-8 place-items-center rounded-full border-[3px] border-[#1e3a5f] border-r-[#c47a4a] border-b-[#8eabcb] text-[9px] font-semibold\">67%</div><p class=\"mt-0.5 text-[8px] text-[#5b6b80]\">закрыто</p></div></div><div class=\"flex flex-1 flex-col gap-0.5 rounded-md border border-[#e2e8f0] bg-white px-1.5 py-1\"><div class=\"flex items-center gap-1 text-[10px]\"><span class=\"size-1.5 shrink-0 rounded-full bg-[#c47a4a]\"></span><span class=\"min-w-0 flex-1 truncate\">Поставка</span><span class=\"shrink-0 text-[#5b6b80]\">сегодня</span></div><div class=\"flex items-center gap-1 text-[10px]\"><span class=\"size-1.5 shrink-0 rounded-full bg-[#1e3a5f]\"></span><span class=\"min-w-0 flex-1 truncate\">Сверка актов</span><span class=\"shrink-0 text-[#5b6b80]\">3 дня</span></div><div class=\"flex items-center gap-1 text-[10px]\"><span class=\"size-1.5 shrink-0 rounded-full bg-[#2f6f4e]\"></span><span class=\"min-w-0 flex-1 truncate\">Отчёт клиенту</span><span class=\"shrink-0 text-[#5b6b80]\">готово</span></div></div></div></div>"
