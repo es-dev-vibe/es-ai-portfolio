@@ -1,6 +1,3 @@
-export const TELEGRAM_URL = "https://t.me/evgeniya_swi";
-export const TELEGRAM_HANDLE = "@evgeniya_swi";
-
 export const nav = [
   { href: "#approach", id: "approach", label: "Что делаю" },
   { href: "#audience", id: "audience", label: "Для кого" },
