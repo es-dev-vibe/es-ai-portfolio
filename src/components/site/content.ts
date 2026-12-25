@@ -20,6 +20,7 @@ export type Project = {
   solution: string[];
   result: string;
   demo?: string;
+  demoFallback?: string;
   eyebrow?: string;
 };
 
@@ -87,7 +88,8 @@ export const projects: Project[] = [
     visual: "agent",
     span: "feature",
     status: "live",
-    demo: "https://lumen-desk.grok.me/",
+    demo: "https://lumen-desk.layero.app/",
+    demoFallback: "https://lumen-desk.layero.dev/",
     task: "Показать сценарий первой линии: человек пишет в поддержку, ассистент готовит ответ, оператор решает, отправлять ли его.",
     solution: [
       "Агент на Grok API.",
@@ -107,7 +109,8 @@ export const projects: Project[] = [
     visual: "rag",
     span: "side",
     status: "live",
-    demo: "https://winter-turbo-silver-yarrow.grok.me/",
+    demo: "https://ai-document-assistant.layero.app/",
+    demoFallback: "https://ai-document-assistant.layero.dev/",
     task: "Создать веб-приложение, помогающее быстро найти ответ на вопрос в своей документации.",
     solution: [
       "Загрузка PDF, DOCX и TXT: текст извлекается и режется на фрагменты.",
@@ -129,7 +132,8 @@ export const projects: Project[] = [
     visual: "land",
     span: "half",
     status: "live",
-    demo: "https://forma-vitrina.grok.me/",
+    demo: "https://forma-interior-design.layero.app/",
+    demoFallback: "https://forma-interior-design.layero.dev/",
     task: "Собрать коммерческий лендинг для студии интерьерного дизайна: структура, тексты, визуал и форма заявки.",
     solution: [
       "Структура посадочной страницы под оффер студии FORMA.",
@@ -150,7 +154,8 @@ export const projects: Project[] = [
     visual: "ops",
     span: "half",
     status: "live",
-    demo: "https://kontrol-nordik-servic.grok.me/",
+    demo: "https://kontrol-task-manager.layero.app/",
+    demoFallback: "https://kontrol-task-manager.layero.dev/",
     task: "Создать бизнес-приложение для управления рабочими поручениями: назначение ответственных, контроль сроков и отслеживание выполнения.",
     solution: [
       "Панель обзора с показателями и аналитикой по задачам.",

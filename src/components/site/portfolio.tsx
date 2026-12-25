@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState, type FormEvent } from "react";
+import { createContext, useContext, useEffect, useState, type FormEvent, type MouseEvent } from "react";
 import emailjs from "@emailjs/browser";
 import * as Dialog from "@radix-ui/react-dialog";
 import { ArrowUpRight, Menu, X } from "lucide-react";
@@ -209,6 +209,29 @@ function Visual({ kind }: { kind: Visual }) {
       </div>
     </div>
   );
+}
+
+function openDemo(event: MouseEvent<HTMLAnchorElement>, fallback?: string) {
+  if (!fallback || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+  const primary = event.currentTarget.href;
+  event.preventDefault();
+  const tab = window.open("about:blank", "_blank");
+  let settled = false;
+  const go = (url: string) => {
+    if (settled) return;
+    settled = true;
+    if (tab && !tab.closed) {
+      tab.location.replace(url);
+      tab.opener = null;
+    } else {
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+  };
+  const timer = window.setTimeout(() => go(fallback), 4000);
+  fetch(primary, { mode: "no-cors", cache: "no-store" })
+    .then(() => go(primary))
+    .catch(() => go(fallback))
+    .finally(() => window.clearTimeout(timer));
 }
 
 function spanClass(span: Project["span"]) {
@@ -429,7 +452,13 @@ export function Portfolio() {
                     {t.more}
                   </button>
                   {item.demo ? (
-                    <a href={item.demo} target="_blank" rel="noreferrer" className="tap">
+                    <a
+                      href={item.demo}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="tap"
+                      onClick={(event) => openDemo(event, item.demoFallback)}
+                    >
                       {t.demo}
                     </a>
                   ) : (
@@ -535,6 +564,7 @@ export function Portfolio() {
                       target="_blank"
                       rel="noreferrer"
                       className="btn-accent tap inline-flex h-11 items-center justify-center gap-2 px-4 text-sm"
+                      onClick={(event) => openDemo(event, project.demoFallback)}
                     >
                       {t.openDemo}
                     </a>
